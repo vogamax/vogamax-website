@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vogamax.com/sitemap.xml
