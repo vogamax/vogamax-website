@@ -154,10 +154,10 @@ section{padding:clamp(80px,12vh,150px) 0}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 /* full-bleed hero */
-.dhero{position:relative;min-height:min(100svh,1080px);display:flex;align-items:flex-end;overflow:hidden;background:#050505}
-.dhero picture{display:contents}.dhero img.bg{position:absolute;left:0;right:0;top:52px;width:100%;height:calc(100% - 52px);object-fit:contain;object-position:right center;background:#050505}
+.dhero{position:relative;min-height:0;aspect-ratio:16/9;max-height:100svh;width:100%;display:flex;align-items:flex-end;overflow:hidden;background:#050505}
+.dhero picture{display:contents}.dhero img.bg{position:absolute;inset:0;top:0;width:100%;height:100%;object-fit:cover;object-position:right center;background:#050505}
 .dhero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,5,.55) 0%,rgba(5,5,5,0) 45%),linear-gradient(0deg,rgba(5,5,5,.55),transparent 38%)}
-.dhero-in{position:relative;z-index:1;width:100%;max-width:var(--wrap);margin:0 auto;padding:140px clamp(20px,4vw,48px) clamp(56px,9vh,96px)}
+.dhero-in{position:relative;z-index:1;width:100%;max-width:var(--wrap);margin:0 auto;padding:76px clamp(20px,4vw,48px) clamp(40px,7vh,72px)}
 .dhero h1{font-family:"Butler",Georgia,serif;font-weight:500;font-size:clamp(56px,9vw,128px);line-height:.94;letter-spacing:-.015em;margin:20px 0 0}
 .dhero h1 em{font-style:italic;font-weight:400;color:#c8ab7e}
 .dhero .sub{font-size:17px;max-width:520px;margin-top:26px}
@@ -206,7 +206,7 @@ footer{padding:clamp(60px,9vh,100px) 0 36px}
 @media(max-width:920px){
  .feature,.feature.flip{grid-template-columns:1fr;gap:34px}
  .feature.flip .fmedia{order:0}
- .dhero{min-height:min(100svh,900px)}.dhero img.bg{object-position:center top;opacity:1}.dhero::after{background:linear-gradient(0deg,rgba(5,5,5,.85) 0%,rgba(5,5,5,0) 42%)}.dhero-in{padding-top:110px}
+ .dhero{min-height:0;aspect-ratio:4/5;max-height:100svh}.dhero img.bg{object-fit:cover;object-position:center;opacity:1}.dhero::after{background:linear-gradient(0deg,rgba(5,5,5,.88) 0%,rgba(5,5,5,0) 48%)}.dhero-in{padding:76px 20px 36px}.dhero h1{font-size:52px}.dhero .sub{font-size:15px;margin-top:16px}.dhero .hero-actions{margin-top:22px}
  .series{padding:72px 0}
 }
 
