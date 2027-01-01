@@ -75,6 +75,11 @@ section{padding:clamp(46px,6.5vh,76px) 0}
 .facts b{font-size:10.5px;letter-spacing:.26em;color:var(--bronze);padding-top:4px;font-weight:700}
 .facts a{border-bottom:1px solid var(--line)}.facts a:hover{color:var(--bronze)}
 .cat-cards{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.cat-cards.series{grid-template-columns:repeat(3,1fr)}
+.cat-cards.series .cat-card{aspect-ratio:4/4.6}
+.cat-cards.series .cat-card img{width:100%;height:42%;top:auto;bottom:0;padding:10px}
+.cat-cards.series .cat-card p{max-width:none}
+@media(max-width:920px){.cat-cards.series{grid-template-columns:1fr}.cat-cards.series .cat-card{aspect-ratio:4/3.2}.cat-cards.series .cat-card img{width:46%;height:100%}}
 .cat-card{display:block;position:relative;overflow:hidden;aspect-ratio:4/3.2;padding:clamp(20px,3vw,32px);color:var(--ivory);
  background:radial-gradient(ellipse 85% 95% at 85% 0%,rgba(194,161,115,.3),transparent 62%),linear-gradient(145deg,#171410,#0b0b0a);border:1px solid var(--line)}
 .cat-card.alt{background:radial-gradient(ellipse 85% 95% at 10% 100%,rgba(90,110,95,.32),transparent 62%),linear-gradient(145deg,#12140f,#0a0b09)}
@@ -194,18 +199,24 @@ form input::placeholder,form textarea::placeholder{color:#7d7668}
 <div class="strip" aria-hidden="true"><div class="track"><span>Head Spa</span><i>·</i><span>Salon Equipment</span><i>·</i><span>Salon-Grade Design</span><i>·</i><span>Worldwide Delivery</span><i>·</i><span>Built for Professionals</span><i>·</i><span>Head Spa</span><i>·</i><span>Salon Equipment</span><i>·</i><span>Salon-Grade Design</span><i>·</i><span>Worldwide Delivery</span><i>·</i><span>Built for Professionals</span><i>·</i></div></div>
 <section>
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">Collections</p><h2>Two crafts, <em>one standard</em></h2><div class="line"></div></div>
-    <div class="cat-cards">
-      <a class="cat-card" href="products.html#head-spa"><img src="assets/products/w2-waterfall.jpg" alt="Vogamax W2 Waterfall" loading="lazy">
-        <p class="eyebrow" style="color:#c8ab7e">Head Spa</p>
-        <h3>The head-spa <em>ritual</em></h3>
-        <p>Equipment for the treatment clients book again — designed around comfort, flow and the quiet theatre of the head-spa experience.</p>
+    <div class="sec-head"><p class="eyebrow">Collections</p><h2>Three series, <em>one standard</em></h2><div class="line"></div></div>
+    <div class="cat-cards series">
+      <a class="cat-card" href="products.html#mist"><img src="assets/products/m1-mist.jpg" alt="Vogamax M1 Mist" loading="lazy">
+        <p class="eyebrow" style="color:#c8ab7e">Mist Series</p>
+        <h3>The mist <em>ritual</em></h3>
+        <p>M1 and Mini M1 mist machines for treatment services.</p>
         <span class="go">Explore →</span>
       </a>
-      <a class="cat-card alt" href="products.html#salon-equipment"><img src="assets/products/m1-mist.jpg" alt="Vogamax M1 Mist" loading="lazy">
-        <p class="eyebrow" style="color:#c8ab7e">Salon Equipment</p>
-        <h3>The working <em>salon</em></h3>
-        <p>Salon-grade equipment built for the pace of a professional floor — considered design that earns its place in every service.</p>
+      <a class="cat-card alt" href="products.html#waterfall"><img src="assets/products/w2-waterfall.jpg" alt="Vogamax W2 Waterfall" loading="lazy">
+        <p class="eyebrow" style="color:#c8ab7e">Waterfall Series</p>
+        <h3>The head-spa <em>ritual</em></h3>
+        <p>W2 Waterfall, for the treatment clients book again.</p>
+        <span class="go">Explore →</span>
+      </a>
+      <a class="cat-card" href="products.html#scalp"><img src="assets/products/s2-scalp.jpg" alt="Vogamax S2 Scalp" loading="lazy">
+        <p class="eyebrow" style="color:#c8ab7e">Scalp Series</p>
+        <h3>Scalp, <em>engineered</em></h3>
+        <p>S2 Scalp care machine for professional salon services.</p>
         <span class="go">Explore →</span>
       </a>
     </div>
@@ -230,7 +241,7 @@ form input::placeholder,form textarea::placeholder{color:#7d7668}
       <figure><img src="assets/s2/s2-spray.jpg" alt="Vogamax S2 spray applicator" loading="lazy"></figure>
       <figure><img src="assets/s2/s2-comb.jpg" alt="Vogamax S2 comb applicator" loading="lazy"></figure>
     </div>
-    <p class="enquiry"><a class="textlink" href="products.html#head-spa">View S2 in Products →</a></p>
+    <p class="enquiry"><a class="textlink" href="products.html#scalp">View S2 in Products →</a></p>
   </div>
 </section>
 <section class="dark">
