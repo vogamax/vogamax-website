@@ -36,7 +36,7 @@ nav.main a:hover::after{width:100%}nav.main a.active{color:var(--bronze)}
 .page-main{padding-top:52px}
 .hero{max-width:var(--wrap);margin:0 auto;padding:52px clamp(18px,4vw,40px) 0}
 .hero-panel{position:relative;overflow:hidden;aspect-ratio:1900/850;min-height:340px;display:flex;align-items:flex-end;
- background:linear-gradient(90deg,rgba(5,5,5,.92) 0%,rgba(5,5,5,.55) 42%,rgba(5,5,5,0) 68%),url("assets/s2/s2-hero-v7.jpg") right center/cover no-repeat #050505;color:var(--ivory);border:1px solid var(--line)}
+ background:linear-gradient(90deg,rgba(5,5,5,.92) 0%,rgba(5,5,5,.55) 42%,rgba(5,5,5,0) 68%),url("assets/s2/s2-hero-v8.jpg") center/contain no-repeat #050505;color:var(--ivory);border:1px solid var(--line)}
 .hero-panel::after{content:"";position:absolute;right:2%;top:50%;transform:translateY(-50%);width:clamp(220px,32vw,420px);aspect-ratio:404/543;background:url("assets/v-mark-white.png") center/contain no-repeat;opacity:0;pointer-events:none}
 .hero-in{position:relative;z-index:1;padding:clamp(24px,4vw,44px)}
 .hero-in .eyebrow{color:#c8ab7e}
@@ -168,11 +168,14 @@ section{padding:clamp(80px,12vh,150px) 0}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 /* full-bleed hero */
-.dhero{position:relative;min-height:0;aspect-ratio:16/9;max-height:100svh;width:100%;display:flex;align-items:flex-end;overflow:hidden;background:#050505}
-.dhero picture{display:contents}.dhero img.bg{position:absolute;inset:0;top:0;width:100%;height:100%;object-fit:cover;object-position:right center;background:#050505}
+.dhero{position:relative;min-height:0;aspect-ratio:16/9;width:100%;display:flex;align-items:flex-end;overflow:hidden;background:#050505}
+.dhero picture{display:contents}.dhero img.bg{position:absolute;inset:0;top:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#050505}
 .dhero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,5,.55) 0%,rgba(5,5,5,0) 45%),linear-gradient(0deg,rgba(5,5,5,.55),transparent 38%)}
 .dhero-in{position:relative;z-index:1;width:100%;max-width:var(--wrap);margin:0 auto;padding:76px clamp(20px,4vw,48px) clamp(40px,7vh,72px)}
 .dhero h1{font-family:"Butler",Georgia,serif;font-weight:500;font-size:clamp(56px,9vw,128px);line-height:.94;letter-spacing:-.015em;margin:20px 0 0}
+.dhero img.bg{transform:translate(var(--hx,0px),var(--hy,0px)) scale(1);transition:transform 1.4s cubic-bezier(.22,1,.36,1);will-change:transform}
+@media (hover:hover) and (pointer:fine){.dhero:hover img.bg{transform:translate(var(--hx,0px),var(--hy,0px)) scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.dhero img.bg{transition:none}.dhero:hover img.bg{transform:none}}
 .dhero h1 em{font-style:italic;font-weight:400;color:#c8ab7e}
 .dhero .sub{font-size:17px;max-width:520px;margin-top:26px}
 .dhero .hero-actions{gap:14px;margin-top:36px}
@@ -220,7 +223,7 @@ footer{padding:clamp(60px,9vh,100px) 0 36px}
 @media(max-width:920px){
  .feature,.feature.flip{grid-template-columns:1fr;gap:34px}
  .feature.flip .fmedia{order:0}
- .dhero{min-height:0;aspect-ratio:4/5;max-height:100svh}.dhero img.bg{object-fit:cover;object-position:center;opacity:1}.dhero::after{background:linear-gradient(0deg,rgba(5,5,5,.88) 0%,rgba(5,5,5,0) 48%)}.dhero-in{padding:76px 20px 36px}.dhero h1{font-size:52px}.dhero .sub{font-size:15px;margin-top:16px}.dhero .hero-actions{margin-top:22px}
+ .dhero{min-height:0;aspect-ratio:4/5}.dhero img.bg{object-fit:contain;object-position:center;opacity:1}.dhero::after{background:linear-gradient(0deg,rgba(5,5,5,.88) 0%,rgba(5,5,5,0) 48%)}.dhero-in{padding:76px 20px 36px}.dhero h1{font-size:52px}.dhero .sub{font-size:15px;margin-top:16px}.dhero .hero-actions{margin-top:22px}
  .series{padding:72px 0}
 }
 
@@ -231,7 +234,7 @@ footer{padding:clamp(60px,9vh,100px) 0 36px}
 <meta property="og:title" content="VOGAMAX | Professional Salon & Head-Spa Equipment">
 <meta property="og:description" content="VOGAMAX — professional salon and head-spa equipment. Salon-grade design and functionality, delivered worldwide.">
 <meta property="og:url" content="https://vogamax.com/">
-<meta property="og:image" content="https://vogamax.com/assets/s2/s2-hero-v7.jpg">
+<meta property="og:image" content="https://vogamax.com/assets/s2/s2-hero-v8.jpg">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="VOGAMAX | Professional Salon & Head-Spa Equipment">
 <meta name="twitter:description" content="VOGAMAX — professional salon and head-spa equipment. Salon-grade design and functionality, delivered worldwide.">
@@ -253,7 +256,7 @@ footer{padding:clamp(60px,9vh,100px) 0 36px}
 
 <main>
 <div class="dhero">
-  <picture><source media="(max-width:920px)" srcset="assets/s2/s2-hero-v7-mobile.jpg"><img class="bg" src="assets/s2/s2-hero-v7.jpg" alt="Vogamax S2 Scalp"></picture>
+  <picture><source media="(max-width:920px)" srcset="assets/s2/s2-hero-v8-mobile.jpg"><img class="bg" src="assets/s2/s2-hero-v8.jpg" alt="Vogamax S2 Scalp"></picture>
   <div class="dhero-in">
     <p class="eyebrow">Flagship S2 Scalp · Professional Salon &amp; Head-Spa Equipment</p>
     <h1>The ritual,<br><em>engineered.</em></h1>
@@ -289,7 +292,7 @@ footer{padding:clamp(60px,9vh,100px) 0 36px}
         <p class="enquiry"><a class="textlink" href="products.html#scalp">Explore Scalp Series →</a></p>
       </div>
     </div>
-    <div class="s2-film reveal" style="margin-top:clamp(60px,9vh,110px)"><video autoplay muted loop playsinline preload="metadata" poster="assets/s2/s2-hero-v7.jpg" aria-label="Vogamax S2 Scalp film"><source src="assets/s2/s2-film.mp4" type="video/mp4"></video></div>
+    <div class="s2-film reveal" style="margin-top:clamp(60px,9vh,110px)"><video autoplay muted loop playsinline preload="metadata" poster="assets/s2/s2-hero-v8.jpg" aria-label="Vogamax S2 Scalp film"><source src="assets/s2/s2-film.mp4" type="video/mp4"></video></div>
     <div class="s2-gallery reveal">
       <figure><img src="assets/s2/s2-screen.jpg" alt="Vogamax S2 touchscreen" loading="lazy"></figure>
       <figure><img src="assets/s2/s2-handpieces.jpg" alt="Vogamax S2 handpieces" loading="lazy"></figure>
@@ -418,6 +421,17 @@ footer{padding:clamp(60px,9vh,100px) 0 36px}
  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{threshold:.12});
  els.forEach(function(e){io.observe(e)});})();
+</script>
+<script>
+(function(){var hero=document.querySelector('.dhero');if(!hero)return;
+ if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect();
+  var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+  hero.style.setProperty('--hx',(-x*10).toFixed(1)+'px');
+  hero.style.setProperty('--hy',(-y*8).toFixed(1)+'px');});
+ hero.addEventListener('mouseleave',function(){hero.style.setProperty('--hx','0px');hero.style.setProperty('--hy','0px');});
+})();
 </script>
 </body>
 </html>
