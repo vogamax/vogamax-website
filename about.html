@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#050505">
-<meta name="description" content="About VOGAMAX — professional salon and head-spa equipment where design and functionality work as one. Salon-grade, delivered worldwide.">
+<meta name="description" content="About VOGAMAX — your approachable and empowering ally in hairstyling. Dependable, expert salon and head-spa machines, quality and affordability, backed by expertise.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <title>About | VOGAMAX</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -213,17 +213,38 @@ footer{padding:clamp(60px,9vh,100px) 0 36px}
  .series{padding:72px 0}
 }
 
+
+.about-hero{padding:clamp(140px,20vh,220px) 0 clamp(60px,9vh,110px)}
+.about-hero h1{font-family:"Butler",Georgia,serif;font-weight:500;font-size:clamp(54px,8.5vw,118px);line-height:.96;letter-spacing:-.015em;margin:22px 0 0;max-width:980px}
+.about-hero h1 em{font-style:italic;font-weight:400;color:#c8ab7e}
+.about-hero .lead{margin:36px 0 0;font-size:clamp(17px,1.6vw,20px);font-weight:300;line-height:1.8;color:#d8d1c2;max-width:720px}
+.about-img{width:100%;aspect-ratio:16/8;object-fit:contain;background:#050505}
+.about-community{margin:34px 0 0}
+.about-community img{width:100%;height:auto;display:block;object-fit:contain;background:#050505}
+.about-community figcaption{margin-top:16px;font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:#a89f8f;text-align:center;line-height:1.8}
+.about-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px)}
+.about-cols p{margin:0;font-size:17px;font-weight:300;line-height:1.85;color:#bdb4a3}
+.about-cols p b{color:var(--ivory);font-weight:500}
+.series-list{border-top:1px solid var(--line)}
+.series-row{display:grid;grid-template-columns:110px 1fr auto;gap:24px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line);transition:.3s}
+.series-row:hover{padding-left:12px}
+.series-row .no{font-family:"Butler",Georgia,serif;font-style:italic;font-size:22px;color:var(--bronze)}
+.series-row h3{font-family:"Butler",Georgia,serif;font-weight:500;font-size:clamp(30px,4vw,52px);line-height:1;margin:0}
+.series-row h3 em{font-style:italic;color:#c8ab7e;font-weight:400}
+.series-row p{margin:10px 0 0;font-weight:300;color:#bdb4a3;font-size:15px}
+.series-row .go{font-size:10.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:#c8ab7e;white-space:nowrap}
+@media(max-width:920px){.about-cols{grid-template-columns:1fr}.series-row{grid-template-columns:54px 1fr}.series-row .go{display:none}.about-img{aspect-ratio:4/3}}
 </style>
 <link rel="canonical" href="https://vogamax.com/about.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VOGAMAX">
 <meta property="og:title" content="About | VOGAMAX">
-<meta property="og:description" content="About VOGAMAX — professional salon and head-spa equipment where design and functionality work as one. Salon-grade, delivered worldwide.">
+<meta property="og:description" content="About VOGAMAX — your approachable and empowering ally in hairstyling. Dependable, expert salon and head-spa machines, quality and affordability, backed by expertise.">
 <meta property="og:url" content="https://vogamax.com/about.html">
 <!-- TODO: og:image once a hero/banner photo exists -->
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="About | VOGAMAX">
-<meta name="twitter:description" content="About VOGAMAX — professional salon and head-spa equipment where design and functionality work as one. Salon-grade, delivered worldwide.">
+<meta name="twitter:description" content="About VOGAMAX — your approachable and empowering ally in hairstyling. Dependable, expert salon and head-spa machines, quality and affordability, backed by expertise.">
 </head>
 <body>
 <header>
@@ -241,36 +262,42 @@ footer{padding:clamp(60px,9vh,100px) 0 36px}
 </header>
 
 <main class="page-main">
-<section class="reveal">
-  <div class="wrap">
-    <p class="eyebrow">About Vogamax</p>
-    <div class="sec-head" style="margin-top:14px"><h2>Designed for the <em>professional</em> ritual</h2><div class="line"></div></div>
-    <div class="grid2">
-      <div>
-        <p class="statement">A salon is judged in the quiet moments — the wash, the rinse, the head-spa ritual. <em>Vogamax equipment is designed for exactly those moments.</em></p>
-        <p class="body-copy">Vogamax makes professional salon and head-spa equipment with a simple conviction: design and functionality belong together. A piece should serve the stylist's workflow, comfort the client, and hold its own in a beautifully considered interior.</p>
-        <p class="body-copy">From head-spa experiences clients return for, to the everyday equipment a busy floor depends on, every Vogamax piece is salon-grade — built for professional use, day after day — and delivered worldwide.</p>
-        <ul class="facts">
-          <li><b>FOCUS</b><span>Professional salon &amp; head-spa equipment</span></li>
-          <li><b>STANDARD</b><span>Salon-grade design and functionality</span></li>
-          <li><b>DELIVERY</b><span>Worldwide</span></li>
-          <li><b>ENQUIRIES</b><span><a href="mailto:vogamax@hairysupply.com">vogamax@hairysupply.com</a></span></li>
-          <li><b>INSTAGRAM</b><span><a href="https://www.instagram.com/vogamax/" target="_blank" rel="noopener">@vogamax</a></span></li>
-        </ul>
-      </div>
-      <!-- TODO: replace with About photo (salon / head-spa in use, 4:5 portrait) -->
-      <div class="fmedia dark"><img src="assets/s2/s2-front.jpg" alt="Vogamax S2 Scalp" loading="lazy"></div>
-    </div>
-  </div>
-</section>
-<section class="dark">
-  <div class="wrap">
-    <p class="eyebrow">Work With Us</p>
-    <h2>Equip your salon to the <em>Vogamax standard.</em></h2>
-    <p class="body-copy">Share your salon's plans and we'll recommend equipment to match — head spa, salon floor, or both.</p>
-    <a class="textlink" href="contact.html">Salon Enquiry</a>
-  </div>
-</section>
+<section class="about-hero reveal"><div class="wrap">
+<p class="eyebrow">About Vogamax</p>
+<h1>More than a brand.<br><em>Your ally in hairstyling.</em></h1>
+<p class="lead">Vogamax is more than just a brand — it&rsquo;s your approachable and empowering ally in hairstyling.</p>
+</div></section>
+<div class="wrap reveal"><img class="about-img" src="assets/s2/s2-front.jpg" alt="Vogamax S2 Scalp flagship machine"></div>
+<section class="reveal"><div class="wrap">
+<p class="eyebrow">Our Mission</p>
+<div class="about-cols" style="margin-top:34px">
+<p>Our mission is to provide <b>dependable, expert machines</b> that elevate your craft without breaking the bank.</p>
+<p>With a commitment to <b>quality and affordability</b>, whether you&rsquo;re a seasoned stylist or a budding artist, you have access to tools that inspire creativity.</p>
+</div>
+<div class="pillars">
+<div class="pillar"><div class="num">01</div><h3>Dependable</h3><p>Expert machines built for professional salon use, day after day.</p></div>
+<div class="pillar"><div class="num">02</div><h3>Quality &amp; Affordability</h3><p>Salon-grade performance without breaking the bank.</p></div>
+<div class="pillar"><div class="num">03</div><h3>Backed by Expertise</h3><p>Confident performance, one strand at a time.</p></div>
+</div>
+</div></section>
+<section class="reveal" style="padding-top:0"><div class="wrap">
+<p class="eyebrow">Our Community</p>
+<figure class="about-community"><img src="assets/about-community.jpg" alt="Vogamax Exclusive Brunch Event group photo with the S2 Scalp machine" width="1600" height="1067" loading="lazy"><figcaption>Vogamax Exclusive Brunch Event — our salon community</figcaption></figure>
+</div></section>
+<section class="reveal" style="padding-top:0"><div class="wrap">
+<p class="eyebrow">Our Series</p>
+<div class="series-list" style="margin-top:34px">
+<a class="series-row" href="products.html#scalp"><span class="no">01</span><div><h3>Scalp <em>Series</em></h3><p>Flagship S2 Scalp — our main machine.</p></div><span class="go">Explore &rarr;</span></a>
+<a class="series-row" href="products.html#mist"><span class="no">02</span><div><h3>Mist <em>Series</em></h3><p>M1 Mist &amp; Mini M1 Mist.</p></div><span class="go">Explore &rarr;</span></a>
+<a class="series-row" href="products.html#waterfall"><span class="no">03</span><div><h3>Waterfall <em>Series</em></h3><p>W2 Waterfall head-spa.</p></div><span class="go">Explore &rarr;</span></a>
+</div>
+</div></section>
+<section class="dark reveal"><div class="wrap">
+<p class="eyebrow">Work With Us</p>
+<h2>Trust in confident performance, <em>one strand at a time.</em></h2>
+<p class="body-copy">Share your salon&rsquo;s plans and we&rsquo;ll recommend equipment to match.</p>
+<div class="hero-actions"><a class="pill" href="contact.html">Salon Enquiry</a><a class="pill ghost" href="mailto:vogamax@hairysupply.com">vogamax@hairysupply.com</a></div>
+</div></section>
 </main>
 
 <footer>
