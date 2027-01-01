@@ -213,6 +213,20 @@ footer{padding:clamp(60px,9vh,100px) 0 36px}
  .series{padding:72px 0}
 }
 
+
+/* product interest pills */
+form fieldset{border:0;margin:0;padding:0}
+form legend{font-size:10.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);padding:0;margin-bottom:12px}
+.product-pills{display:flex;flex-wrap:wrap;gap:10px}
+.product-pills label{position:relative;cursor:pointer;text-transform:none;letter-spacing:.08em}
+.product-pills input{position:absolute;opacity:0;width:1px;height:1px;margin:0;min-height:0}
+.product-pills span{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:var(--ivory);font-family:"Josefin Sans",system-ui,sans-serif;font-size:13px;font-weight:500;letter-spacing:.06em;transition:.25s;background:rgba(255,255,255,.03)}
+.product-pills span::before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid var(--bronze);transition:.25s}
+.product-pills label:hover span{border-color:var(--bronze);color:#c8ab7e}
+.product-pills input:checked+span{background:var(--bronze);border-color:var(--bronze);color:#050505;font-weight:700}
+.product-pills input:checked+span::before{background:#050505;border-color:#050505}
+.product-pills input:focus-visible+span{outline:2px solid #c8ab7e;outline-offset:3px}
+.product-hint{font-size:12px;font-weight:300;letter-spacing:.04em;text-transform:none;color:#8f8778;margin:10px 0 0}
 </style>
 <link rel="canonical" href="https://vogamax.com/contact.html">
 <meta property="og:type" content="website">
@@ -265,14 +279,16 @@ footer{padding:clamp(60px,9vh,100px) 0 36px}
           <label>Salon name<input name="salon" autocomplete="organization" placeholder="Salon / company"></label>
           <label>Email<input name="email" type="email" required autocomplete="email" placeholder="you@salon.com"></label>
           <label>Location<input name="location" placeholder="City, Country"></label>
-          <label>Interested in
-            <select name="interest">
-              <option>Head Spa equipment</option>
-              <option>Salon Equipment</option>
-              <option>Both / full salon fit-out</option>
-              <option>Something else</option>
-            </select>
-          </label>
+          <fieldset>
+            <legend>Product interested in</legend>
+            <div class="product-pills">
+              <label><input type="checkbox" name="product" value="S2 Scalp"><span>S2 Scalp</span></label>
+              <label><input type="checkbox" name="product" value="M1 Mist"><span>M1 Mist</span></label>
+              <label><input type="checkbox" name="product" value="Mini M1 Mist"><span>Mini M1 Mist</span></label>
+              <label><input type="checkbox" name="product" value="W2 Waterfall"><span>W2 Waterfall</span></label>
+            </div>
+            <p class="product-hint">Select one or more.</p>
+          </fieldset>
           <label>Message<textarea name="message" required placeholder="Tell us about your salon and what you're planning…"></textarea></label>
           <button type="submit">Send Enquiry</button>
           <p class="form-note">Opens your email app addressed to vogamax@hairysupply.com — or write to us directly at that address.</p>
@@ -287,8 +303,9 @@ document.getElementById('enquiryForm').addEventListener('submit',function(e){
   e.preventDefault();
   var f=new FormData(this);
   var subject='[VOGAMAX] Salon enquiry — '+(f.get('salon')||f.get('name')||'Website');
+  var products=f.getAll('product');
   var body='Name: '+f.get('name')+'\nSalon: '+(f.get('salon')||'-')+'\nEmail: '+f.get('email')+
-    '\nLocation: '+(f.get('location')||'-')+'\nInterested in: '+f.get('interest')+'\n\n'+f.get('message');
+    '\nLocation: '+(f.get('location')||'-')+'\nProduct interested in: '+(products.length?products.join(', '):'-')+'\n\n'+f.get('message');
   window.location.href='mailto:vogamax@hairysupply.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 });
 </script>
