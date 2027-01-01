@@ -135,6 +135,13 @@ footer{background:#000000;color:#a89f8f;border-top:1px solid var(--line);padding
 @media (max-width:640px){.facts li{grid-template-columns:1fr;gap:3px}.logo img{height:32px;max-width:128px}.head{gap:16px}}
 form input::placeholder,form textarea::placeholder{color:#7d7668}
 ::selection{background:rgba(194,161,115,.35)}
+.s2-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:22px}
+.s2-gallery figure{margin:0;overflow:hidden;border:1px solid var(--line);background:#000}
+.s2-gallery img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .5s}
+.s2-gallery figure:hover img{transform:scale(1.03)}
+.s2-detail{margin-top:26px}.s2-detail h4{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(22px,2.6vw,30px);margin:0}
+.s2-detail h4 em{font-style:italic;color:var(--bronze);font-weight:400}
+@media(max-width:640px){.s2-gallery{grid-template-columns:repeat(2,1fr)}}
 </style>
 <link rel="canonical" href="https://vogamax.com/products.html">
 <meta property="og:type" content="website">
@@ -142,7 +149,7 @@ form input::placeholder,form textarea::placeholder{color:#7d7668}
 <meta property="og:title" content="Products | VOGAMAX">
 <meta property="og:description" content="VOGAMAX products — head-spa and salon equipment for professional salons. Salon enquiry, worldwide delivery.">
 <meta property="og:url" content="https://vogamax.com/products.html">
-<!-- TODO: og:image once a hero/banner photo exists -->
+<meta property="og:image" content="https://vogamax.com/assets/s2/s2-hero.jpg">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Products | VOGAMAX">
 <meta name="twitter:description" content="VOGAMAX products — head-spa and salon equipment for professional salons. Salon enquiry, worldwide delivery.">
@@ -177,64 +184,45 @@ form input::placeholder,form textarea::placeholder{color:#7d7668}
       <div class="cat-head"><h3>Head <em>Spa</em></h3><div class="line"></div></div>
       <p class="body-copy">Equipment for the head-spa ritual — the treatment clients remember, rebook and recommend.</p>
       <div class="pgrid">
-        <!-- Product card: replace placeholder with square white-background photo (full product fitted, not cropped), name + one-line description. No prices — salon enquiry only. -->
         <article class="pcard">
-          <div class="ph"><div><span class="serif-i">Vogamax</span><small>Product photo to come</small></div></div>
-          <h4>Head Spa — Model TBC</h4>
-          <p>Description to come.</p>
+          <div class="ph"><img src="assets/products/w2-waterfall.jpg" alt="Vogamax W2 Waterfall" loading="lazy" width="900" height="900"></div>
+          <h4>Vogamax W2 Waterfall</h4>
+          <p>Head Spa W2 waterfall unit for the head-spa ritual.</p>
         </article>
-        <!-- Product card: replace placeholder with square white-background photo (full product fitted, not cropped), name + one-line description. No prices — salon enquiry only. -->
         <article class="pcard">
-          <div class="ph"><div><span class="serif-i">Vogamax</span><small>Product photo to come</small></div></div>
-          <h4>Head Spa — Model TBC</h4>
-          <p>Description to come.</p>
-        </article>
-        <!-- Product card: replace placeholder with square white-background photo (full product fitted, not cropped), name + one-line description. No prices — salon enquiry only. -->
-        <article class="pcard">
-          <div class="ph"><div><span class="serif-i">Vogamax</span><small>Product photo to come</small></div></div>
-          <h4>Head Spa — Model TBC</h4>
-          <p>Description to come.</p>
-        </article>
-        <!-- Product card: replace placeholder with square white-background photo (full product fitted, not cropped), name + one-line description. No prices — salon enquiry only. -->
-        <article class="pcard">
-          <div class="ph"><div><span class="serif-i">Vogamax</span><small>Product photo to come</small></div></div>
-          <h4>Head Spa — Model TBC</h4>
-          <p>Description to come.</p>
+          <div class="ph"><img src="assets/products/s2-scalp.jpg" alt="Vogamax S2 Scalp" loading="lazy" width="900" height="900"></div>
+          <h4>Vogamax S2 Scalp</h4>
+          <p>Scalp care machine for professional salon services.</p>
         </article>
       </div>
-      <p class="enquiry"><a class="textlink" href="contact.html">Salon enquiry →</a></p>
+      <div class="s2-detail">
+        <h4>S2 Scalp, <em>in detail</em></h4>
+        <div class="s2-gallery">
+          <figure><img src="assets/s2/s2-angle.jpg" alt="Vogamax S2 Scalp, angled view" loading="lazy"></figure>
+          <figure><img src="assets/s2/s2-screen.jpg" alt="Vogamax S2 touchscreen" loading="lazy"></figure>
+          <figure><img src="assets/s2/s2-handpieces.jpg" alt="Vogamax S2 handpieces" loading="lazy"></figure>
+          <figure><img src="assets/s2/s2-bottles.jpg" alt="Vogamax S2 solution bottles" loading="lazy"></figure>
+          <figure><img src="assets/s2/s2-spray.jpg" alt="Vogamax S2 spray applicator" loading="lazy"></figure>
+          <figure><img src="assets/s2/s2-comb.jpg" alt="Vogamax S2 comb applicator" loading="lazy"></figure>
+        </div>
+      </div><p class="enquiry"><a class="textlink" href="contact.html">Salon enquiry →</a></p>
     </div>
 
     <div class="cat" id="salon-equipment">
       <div class="cat-head"><h3>Salon <em>Equipment</em></h3><div class="line"></div></div>
       <p class="body-copy">The working essentials of a professional floor, designed to be used hard and looked at often.</p>
       <div class="pgrid">
-        <!-- Product card: replace placeholder with square white-background photo (full product fitted, not cropped), name + one-line description. No prices — salon enquiry only. -->
         <article class="pcard">
-          <div class="ph"><div><span class="serif-i">Vogamax</span><small>Product photo to come</small></div></div>
-          <h4>Salon Equipment — Model TBC</h4>
-          <p>Description to come.</p>
+          <div class="ph"><img src="assets/products/m1-mist.jpg" alt="Vogamax M1 Mist" loading="lazy" width="900" height="900"></div>
+          <h4>Vogamax M1 Mist</h4>
+          <p>Mist machine with dual nozzles, on a mobile tower base.</p>
         </article>
-        <!-- Product card: replace placeholder with square white-background photo (full product fitted, not cropped), name + one-line description. No prices — salon enquiry only. -->
         <article class="pcard">
-          <div class="ph"><div><span class="serif-i">Vogamax</span><small>Product photo to come</small></div></div>
-          <h4>Salon Equipment — Model TBC</h4>
-          <p>Description to come.</p>
+          <div class="ph"><img src="assets/products/mini-m1-mist.jpg" alt="Vogamax Mini M1 Mist" loading="lazy" width="900" height="900"></div>
+          <h4>Vogamax Mini M1 Mist</h4>
+          <p>Compact mist unit — mist level, temperature (40–60), timer, ozone and Soft / Damaged / Normal modes.</p>
         </article>
-        <!-- Product card: replace placeholder with square white-background photo (full product fitted, not cropped), name + one-line description. No prices — salon enquiry only. -->
-        <article class="pcard">
-          <div class="ph"><div><span class="serif-i">Vogamax</span><small>Product photo to come</small></div></div>
-          <h4>Salon Equipment — Model TBC</h4>
-          <p>Description to come.</p>
-        </article>
-        <!-- Product card: replace placeholder with square white-background photo (full product fitted, not cropped), name + one-line description. No prices — salon enquiry only. -->
-        <article class="pcard">
-          <div class="ph"><div><span class="serif-i">Vogamax</span><small>Product photo to come</small></div></div>
-          <h4>Salon Equipment — Model TBC</h4>
-          <p>Description to come.</p>
-        </article>
-      </div>
-      <p class="enquiry"><a class="textlink" href="contact.html">Salon enquiry →</a></p>
+      </div><p class="enquiry"><a class="textlink" href="contact.html">Salon enquiry →</a></p>
     </div>
   </div>
 </section>
@@ -274,7 +262,6 @@ form input::placeholder,form textarea::placeholder{color:#7d7668}
   });
 })();
 </script>
-<!-- TODO: WhatsApp number TBC — confirm with Aipoh, then swap href to https://wa.me/<number> with a prefilled salon-enquiry draft. Placeholder links to contact.html for now. -->
-<a class="wa-float" href="contact.html" aria-label="Contact Vogamax (WhatsApp number to be confirmed)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413"/></svg></a>
+<a class="wa-float" href="https://wa.me/6580105549?text=Hi%20VOGAMAX%2C%20I%27m%20interested%20in%20your%20equipment%20for%20my%20salon.%20Could%20you%20share%20more%20details%3F%0A%0ASalon%20name%3A%0ALocation%3A%0AProduct%20interested%20in%3A" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413"/></svg></a>
 <script>document.querySelectorAll(".yr").forEach(function(e){e.textContent=new Date().getFullYear()})</script></body>
 </html>
