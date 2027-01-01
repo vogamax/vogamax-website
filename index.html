@@ -179,6 +179,21 @@ section{padding:clamp(80px,12vh,150px) 0}
 .dhero h1 em{font-style:italic;font-weight:400;color:#c8ab7e}
 .dhero .sub{font-size:17px;max-width:520px;margin-top:26px}
 .dhero .hero-actions{gap:14px;margin-top:36px}
+
+/* hero slideshow */
+.hslide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+.hslide.active{opacity:1}
+.hslide img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#050505}
+.dhero .hcopy{transition:opacity .45s ease,transform .45s ease}
+.dhero .hcopy.swap{opacity:0;transform:translateY(14px)}
+.hnav{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(5,5,5,.45);color:#f2ede3;font-size:26px;line-height:1;cursor:pointer;backdrop-filter:blur(6px);transition:.3s}
+.hnav:hover{border-color:#c2a173;color:#c8ab7e}
+.hprev{left:22px}.hnext{right:22px}
+.hdots{position:absolute;z-index:3;right:clamp(20px,4vw,48px);bottom:28px;display:flex;gap:10px}
+.hdots button{width:34px;height:3px;border:0;padding:0;background:rgba(255,255,255,.28);cursor:pointer;transition:.3s}
+.hdots button.active{background:#c8ab7e}
+@media(max-width:920px){.hnav{width:42px;height:42px;font-size:22px}.hprev{left:12px}.hnext{right:12px}.hdots{right:20px;bottom:18px}}
+@media (prefers-reduced-motion:reduce){.hslide,.dhero .hcopy{transition:none}}
 /* product-as-hero */
 .series{padding:clamp(90px,13vh,170px) 0}
 .series+.series{border-top:1px solid var(--line)}
@@ -255,18 +270,53 @@ footer{padding:clamp(60px,9vh,100px) 0 36px}
 </header>
 
 <main>
-<div class="dhero">
-  <picture><source media="(max-width:920px)" srcset="assets/s2/s2-hero-v8-mobile.jpg"><img class="bg" src="assets/s2/s2-hero-v8.jpg" alt="Vogamax S2 Scalp"></picture>
+<div class="dhero" id="heroSlideshow" aria-roledescription="carousel" aria-label="Vogamax products">
+  <div class="hslide active"><picture><source media="(max-width:920px)" srcset="assets/hero/hero-s2-mobile.jpg"><img class="bg" src="assets/hero/hero-s2.jpg" alt="Vogamax S2 Scalp"></picture></div>
+  <div class="hslide"><picture><source media="(max-width:920px)" srcset="assets/hero/hero-m1-mobile.jpg"><img class="bg" src="assets/hero/hero-m1.jpg" alt="Vogamax M1 Mist" loading="lazy"></picture></div>
+  <div class="hslide"><picture><source media="(max-width:920px)" srcset="assets/hero/hero-mini-m1-mobile.jpg"><img class="bg" src="assets/hero/hero-mini-m1.jpg" alt="Vogamax Mini M1 Mist" loading="lazy"></picture></div>
+  <div class="hslide"><picture><source media="(max-width:920px)" srcset="assets/hero/hero-w2-mobile.jpg"><img class="bg" src="assets/hero/hero-w2.jpg" alt="Vogamax W2 Waterfall" loading="lazy"></picture></div>
   <div class="dhero-in">
-    <p class="eyebrow">Flagship S2 Scalp · Professional Salon &amp; Head-Spa Equipment</p>
-    <h1>The ritual,<br><em>engineered.</em></h1>
-    <p class="sub">Equipment your salon is remembered for. Salon-grade design and functionality, delivered worldwide.</p>
+    <div class="hcopy" id="heroCopy">
+    <p class="eyebrow" id="heroEyebrow">Flagship · Scalp Series</p>
+    <h1 id="heroTitle">S2 <em>Scalp</em></h1>
+    <p class="sub" id="heroSub">The ritual, engineered. Our flagship scalp machine, considered in every detail.</p>
+    </div>
     <div class="hero-actions">
-      <a class="pill" href="products.html">View Products</a>
+      <a class="pill" id="heroLink" href="products.html#scalp">Explore S2 Scalp</a>
       <a class="pill ghost" href="contact.html">Salon Enquiry</a>
     </div>
   </div>
+  <button class="hnav hprev" type="button" aria-label="Previous product">‹</button>
+  <button class="hnav hnext" type="button" aria-label="Next product">›</button>
+  <div class="hdots" role="tablist" aria-label="Choose product"></div>
 </div>
+<script>
+(function(){var hero=document.getElementById('heroSlideshow');if(!hero)return;
+var slides=hero.querySelectorAll('.hslide'),dotsWrap=hero.querySelector('.hdots'),copy=document.getElementById('heroCopy');
+var data=[
+ {e:'Flagship · Scalp Series',t:'S2 <em>Scalp</em>',s:'The ritual, engineered. Our flagship scalp machine, considered in every detail.',l:'Explore S2 Scalp',h:'products.html#scalp'},
+ {e:'Mist Series',t:'M1 <em>Mist</em>',s:'Dual-nozzle mist, on a mobile tower. Salon-grade treatment, wherever it is needed.',l:'Explore M1 Mist',h:'products.html#mist'},
+ {e:'Mist Series',t:'Mini M1 <em>Mist</em>',s:'Small in size, big on performance. Mist level, temperature and timer in one compact unit.',l:'Explore Mini M1 Mist',h:'products.html#mist'},
+ {e:'Waterfall Series',t:'W2 <em>Waterfall</em>',s:'The waterfall head-spa ritual. A continuous cascade, engineered for the basin.',l:'Explore W2 Waterfall',h:'products.html#waterfall'}];
+var i=0,timer=null,reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+data.forEach(function(d,n){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',d.l);if(n===0)b.className='active';b.addEventListener('click',function(){go(n);restart();});dotsWrap.appendChild(b);});
+var dots=dotsWrap.querySelectorAll('button');
+function go(n){i=(n+data.length)%data.length;
+ slides.forEach(function(sl,k){sl.classList.toggle('active',k===i);});
+ dots.forEach(function(d,k){d.classList.toggle('active',k===i);});
+ copy.classList.add('swap');
+ setTimeout(function(){document.getElementById('heroEyebrow').textContent=data[i].e;
+  document.getElementById('heroTitle').innerHTML=data[i].t;
+  document.getElementById('heroSub').textContent=data[i].s;
+  var link=document.getElementById('heroLink');link.textContent=data[i].l;link.href=data[i].h;
+  copy.classList.remove('swap');},reduced?0:320);}
+function restart(){if(reduced)return;clearInterval(timer);timer=setInterval(function(){go(i+1);},5200);}
+hero.querySelector('.hnext').addEventListener('click',function(){go(i+1);restart();});
+hero.querySelector('.hprev').addEventListener('click',function(){go(i-1);restart();});
+hero.addEventListener('mouseenter',function(){clearInterval(timer);});
+hero.addEventListener('mouseleave',restart);
+restart();})();
+</script>
 
 <nav class="jump reveal" aria-label="Product series" style="justify-content:center;padding:28px 20px 0;margin-top:0">
   <a class="textlink" href="products.html#scalp">Scalp Series · Flagship S2</a>
